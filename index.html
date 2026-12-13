@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SysNet AI Interviewer — Nguyễn Viết Thành</title>
+  <meta
+    name="description"
+    content="Bilingual System & Network Engineer AI Interviewer and Mentor Workspace tailored for Nguyễn Viết Thành (VNTT, Ho Chi Minh City)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="btn-mobile-sidebar"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Toggle session controls"
+          title="Session Controls"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="7" rx="2" />
+              <rect x="2" y="14" width="20" height="7" rx="2" />
+              <line x1="6" y1="6.5" x2="6.01" y2="6.5" stroke-width="3" stroke-linecap="round" />
+              <line x1="6" y1="17.5" x2="6.01" y2="17.5" stroke-width="3" stroke-linecap="round" />
+              <line x1="11" y1="6.5" x2="18" y2="6.5" />
+              <line x1="11" y1="17.5" x2="18" y2="17.5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">SysNet AI Interviewer</span>
+            <span class="brand-subtitle">Nguyễn Viết Thành · VNTT HCMC</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <button class="nav-tab is-active" data-view="interview" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Interview</span>
+        </button>
+        <button class="nav-tab" data-view="review" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Weak Topics</span>
+          <span id="nav-weak-count" class="nav-badge">0</span>
+        </button>
+        <button class="nav-tab" data-view="profile" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </button>
+        <button class="nav-tab" data-view="settings" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button
+          id="engine-status-badge"
+          class="status-pill status-mock"
+          type="button"
+          title="Click to configure Live AI API key or Serverless Proxy"
+        >
+          <span class="status-dot"></span>
+          <span id="engine-status-text">Mock Engine · Ready</span>
+        </button>
+
+        <button
+          id="btn-theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          title="Switch Dark / Light Theme"
+        >
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: INTERVIEW WORKSPACE ==================== -->
+    <div id="view-interview" class="workspace-grid">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- LEFT SESSION CONFIG SIDEBAR -->
+      <aside id="session-sidebar" class="sidebar">
+        <div class="sidebar-header mobile-only">
+          <span class="sidebar-title">Session Config</span>
+          <button id="btn-close-sidebar" class="icon-btn" type="button" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <!-- Session Stats -->
+        <section class="panel-section">
+          <div class="section-label">Session Telemetry</div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-value" id="stat-answered">0</span>
+              <span class="kpi-label">Answered</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value" id="stat-explained">0</span>
+              <span class="kpi-label">Explained</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value kpi-accent" id="stat-avg-score">—</span>
+              <span class="kpi-label">Avg Score</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-value kpi-warn" id="stat-weak">0</span>
+              <span class="kpi-label">Weak Saved</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interview Goal / Target Context (2C) -->
+        <section class="panel-section">
+          <div class="section-label">Interview Goal · Mục tiêu phỏng vấn</div>
+          <select id="select-interview-goal" class="form-select" aria-label="Interview target goal"></select>
+          <p id="goal-hint" class="helper-text">
+            Giữ nguyên hồ sơ gốc (không tự bịa), điều chỉnh góc nhìn đánh giá &amp; câu trả lời mẫu theo mục tiêu.
+          </p>
+        </section>
+
+        <!-- Focus Area -->
+        <section class="panel-section">
+          <div class="section-label">Focus Area · Chuyên đề</div>
+          <div id="focus-area-list" class="focus-list" role="radiogroup" aria-label="Interview Focus Area"></div>
+        </section>
+
+        <!-- Difficulty Progression -->
+        <section class="panel-section">
+          <div class="section-label">Difficulty Track · Độ khó</div>
+          <select id="select-difficulty-mode" class="form-select" aria-label="Difficulty mode">
+            <option value="progressive">Auto Escalate (Easy → Hard)</option>
+            <option value="1">Manual: Level 1 — Easy / Foundational</option>
+            <option value="2">Manual: Level 2 — Medium / Operational</option>
+            <option value="3">Manual: Level 3 — Hard / Architecture</option>
+            <option value="4">Manual: Level 4 — Expert / Crisis</option>
+          </select>
+
+          <div class="level-ladder" id="level-ladder" aria-label="Current difficulty level">
+            <div class="ladder-step" data-level="1">
+              <span class="ladder-code">L1</span>
+              <span class="ladder-name">Easy</span>
+            </div>
+            <div class="ladder-step" data-level="2">
+              <span class="ladder-code">L2</span>
+              <span class="ladder-name">Med</span>
+            </div>
+            <div class="ladder-step" data-level="3">
+              <span class="ladder-code">L3</span>
+              <span class="ladder-name">Hard</span>
+            </div>
+            <div class="ladder-step" data-level="4">
+              <span class="ladder-code">L4</span>
+              <span class="ladder-name">Crisis</span>
+            </div>
+          </div>
+          <p id="ladder-hint" class="helper-text">
+            Starts at L1 Foundational and escalates automatically when you score ≥ 7.5.
+          </p>
+        </section>
+
+        <!-- Interviewer Persona & Language -->
+        <section class="panel-section">
+          <div class="section-label">Interviewer Round &amp; Language</div>
+          <label class="field-label" for="select-persona">Interviewer Style</label>
+          <select id="select-persona" class="form-select"></select>
+
+          <label class="field-label mt-10" for="select-lang-mode">Language Display</label>
+          <select id="select-lang-mode" class="form-select">
+            <option value="bilingual">Bilingual EN + VI (Recommended)</option>
+            <option value="en-primary">EN Primary + Toggle VI</option>
+            <option value="vi-support">EN + Expanded VI Study Hints</option>
+          </select>
+        </section>
+
+        <!-- Session Actions -->
+        <section class="panel-section">
+          <div class="btn-row">
+            <button id="btn-sidebar-next" class="btn btn-primary btn-full" type="button">
+              Next Question →
+            </button>
+          </div>
+          <div class="btn-row mt-8">
+            <button id="btn-reset-session" class="btn btn-ghost btn-full btn-sm" type="button">
+              Start Fresh Session
+            </button>
+          </div>
+        </section>
+
+        <!-- Recent History -->
+        <section class="panel-section history-section">
+          <div class="section-label-row">
+            <span class="section-label">Session History</span>
+            <span id="history-count-label" class="muted-mini">0 items</span>
+          </div>
+          <div id="session-history-list" class="history-list">
+            <div class="empty-mini">Answered &amp; explained questions appear here.</div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- MAIN INTERVIEW STAGE -->
+      <main class="stage">
+        <!-- Non-blocking Fallback / Engine Notice Banner -->
+        <div id="fallback-banner" class="notice-banner hidden" role="status">
+          <div class="notice-banner-content">
+            <span class="notice-icon">⚡</span>
+            <span id="fallback-banner-text"></span>
+          </div>
+          <div class="notice-banner-actions">
+            <button id="btn-banner-settings" class="btn btn-xs btn-secondary" type="button">Configure API</button>
+            <button id="btn-banner-dismiss" class="icon-btn-xs" type="button" aria-label="Dismiss notice">✕</button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <article id="question-card" class="card question-card">
+          <div class="card-meta-row">
+            <div class="meta-pills">
+              <span id="q-level-badge" class="badge badge-l1">L1 · Foundational</span>
+              <span id="q-topic-badge" class="badge badge-topic">M365 &amp; AD</span>
+              <span id="q-goal-badge" class="badge badge-goal">Goal: SysNet EN</span>
+              <span id="q-round-badge" class="badge badge-subtle">HR &amp; Technical Screen</span>
+              <span id="q-source-badge" class="badge badge-source">Curated Bank</span>
+            </div>
+            <div class="meta-actions">
+              <span id="q-counter" class="mono-counter">Q #1</span>
+              <button
+                id="btn-bookmark-q"
+                class="icon-btn-sm"
+                type="button"
+                title="Save to Weak Topics / Need Review"
+                aria-label="Bookmark question for review"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- English Question -->
+          <div class="question-en-block">
+            <div class="lang-tag-row">
+              <span class="lang-pill lang-en">EN · Interview Question</span>
+              <div class="tts-controls">
+                <button id="btn-tts-question" class="btn btn-xs btn-ghost" type="button" title="Listen in English (Web Speech API)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <span id="tts-q-label">Listen (EN)</span>
+                </button>
+                <select id="select-tts-rate" class="rate-select" title="English playback speed" aria-label="Speech playback speed">
+                  <option value="0.85">0.85x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.15">1.15x</option>
+                </select>
+                <button id="btn-copy-question" class="btn btn-xs btn-ghost" type="button" title="Copy English question">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <h1 id="q-text-en" class="question-en-text">Loading question...</h1>
+            <div id="q-tags-row" class="tag-chips"></div>
+          </div>
+
+          <!-- Vietnamese Translation -->
+          <div id="q-vi-wrapper" class="question-vi-block">
+            <div class="lang-tag-row">
+              <span class="lang-pill lang-vi">VI · Bản dịch tiếng Việt</span>
+              <button id="btn-toggle-vi" class="btn btn-xs btn-ghost hidden" type="button">Show Translation</button>
+            </div>
+            <p id="q-text-vi" class="question-vi-text"></p>
+          </div>
+
+          <!-- Toggleable Hints / Key Points -->
+          <div id="q-hints-box" class="hints-drawer hidden">
+            <div class="hints-header">
+              <span>💡 Key Points / Gợi ý từ khóa (không lộ đáp án đầy đủ)</span>
+            </div>
+            <ul id="q-hints-list" class="hints-list"></ul>
+          </div>
+
+          <!-- Primary Question Action Bar -->
+          <div class="question-action-bar">
+            <button id="btn-explain-this" class="btn btn-mentor" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>Không biết / Gợi ý theo hồ sơ</span>
+            </button>
+
+            <button id="btn-toggle-hint" class="btn btn-secondary" type="button">
+              💡 Hint / Key Points
+            </button>
+
+            <div class="action-bar-spacer"></div>
+
+            <button id="btn-next-question" class="btn btn-ghost" type="button">
+              Skip / Next →
+            </button>
+          </div>
+        </article>
+
+        <!-- Answer Input Composer -->
+        <section class="card composer-card">
+          <div class="composer-header">
+            <div class="composer-title-group">
+              <h2 class="composer-title">Your Answer · Câu trả lời của bạn</h2>
+              <span class="composer-hint">
+                Answer in English, Vietnamese, or Viet-English — or type <code>không biết</code> / <code>giải thích</code> / <code>gợi ý trả lời</code> / <code>explain</code>.
+              </span>
+            </div>
+            <button id="btn-stt-mic" class="btn btn-xs btn-secondary hidden" type="button" title="Speak your English answer (Web Speech Recognition)">
+              🎤 Speak (EN)
+            </button>
+          </div>
+
+          <textarea
+            id="answer-input"
+            class="answer-textarea"
+            rows="5"
+            placeholder="Write your interview answer here... (Ví dụ: trả lời bằng tiếng Anh, Việt-Anh — hoặc gõ 'không biết', 'giải thích', 'gợi ý trả lời' để nhận giải thích & đáp án mẫu theo đúng hồ sơ của bạn)"
+          ></textarea>
+
+          <div class="composer-footer">
+            <div class="composer-meta">
+              <span id="answer-word-count" class="mono-mini">0 words</span>
+              <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit</span>
+            </div>
+            <div class="composer-actions">
+              <button id="btn-quick-explain" class="btn btn-ghost btn-sm" type="button">
+                Không biết / Gợi ý theo hồ sơ
+              </button>
+              <button id="btn-submit-answer" class="btn btn-primary" type="button">
+                <span id="submit-btn-label">Submit &amp; Evaluate</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="stage-loading" class="loading-card hidden" role="status" aria-live="polite">
+          <div class="spinner"></div>
+          <div>
+            <div id="loading-title" class="loading-title">Evaluating your answer...</div>
+            <div id="loading-sub" class="loading-sub">Checking technical depth, real-world SysNet accuracy &amp; English clarity</div>
+          </div>
+        </div>
+
+        <!-- Feedback & Mentor Output Container -->
+        <section id="feedback-container" class="feedback-stack" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 2: REVIEW & WEAK TOPICS ==================== -->
+    <div id="view-review" class="page-container hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Review &amp; Weak Topics · Ôn tập lỗ hổng kiến thức</h1>
+          <p class="page-subtitle">
+            Questions you marked as "Need Review", triggered Tutor Mode on, or scored below 7.0 are saved here for focused drilling.
+          </p>
+        </div>
+        <button id="btn-drill-random-weak" class="btn btn-primary" type="button">
+          Drill Next Weak Question →
+        </button>
+      </div>
+
+      <div id="weak-topic-breakdown" class="breakdown-strip"></div>
+
+      <div class="filter-toolbar card">
+        <div class="filter-group" id="review-filter-tabs">
+          <button class="chip-btn is-active" data-filter="all" type="button">All Saved</button>
+          <button class="chip-btn" data-filter="explained" type="button">Explained (Tutor)</button>
+          <button class="chip-btn" data-filter="low-score" type="button">Low Score (&lt;7.0)</button>
+          <button class="chip-btn" data-filter="bookmarked" type="button">Bookmarked</button>
+        </div>
+        <div class="filter-inputs">
+          <select id="review-topic-filter" class="form-select form-select-sm">
+            <option value="all">All Focus Areas</option>
+          </select>
+          <input
+            id="review-search-input"
+            class="form-input form-input-sm"
+            type="search"
+            placeholder="Search VLAN, MDaemon, LPIC-2..."
+          />
+        </div>
+      </div>
+
+      <div id="weak-items-list" class="weak-grid"></div>
+    </div>
+
+    <!-- ==================== VIEW 3: CANDIDATE PROFILE ==================== -->
+    <div id="view-profile" class="page-container hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Candidate Profile Grounding</h1>
+          <p class="page-subtitle">
+            The interviewer and mentor adapt every question, CLI example, and coaching tip to this background. Changes persist in your browser.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a
+            id="profile-portfolio-link"
+            href="https://my-portfolio-nvthanh.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Open Portfolio ↗
+          </a>
+          <button id="btn-reset-profile" class="btn btn-ghost" type="button">Reset Default</button>
+          <button id="btn-save-profile" class="btn btn-primary" type="button">Save Profile</button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="card profile-hero">
+        <div class="profile-avatar" aria-hidden="true">NT</div>
+        <div class="profile-hero-info">
+          <div class="profile-hero-top">
+            <h2 id="hero-name">Nguyễn Viết Thành</h2>
+            <span class="badge badge-l1">Ho Chi Minh City, Vietnam</span>
+            <span class="badge badge-topic">VNTT · 04/2026 – Present</span>
+          </div>
+          <p id="hero-headline" class="profile-hero-role"></p>
+          <div id="hero-certs" class="tag-chips mt-8"></div>
+        </div>
+      </div>
+
+      <!-- Editable Profile Form -->
+      <form id="profile-form" class="profile-form-grid">
+        <div class="card form-card">
+          <h3 class="form-card-title">Identity &amp; Current Role</h3>
+          <label class="field-label" for="prof-name">Full Name</label>
+          <input id="prof-name" class="form-input" type="text" />
+
+          <label class="field-label mt-12" for="prof-portfolio">Portfolio URL</label>
+          <input id="prof-portfolio" class="form-input" type="url" />
+
+          <label class="field-label mt-12" for="prof-current-role">Current Role</label>
+          <textarea id="prof-current-role" class="form-textarea" rows="3"></textarea>
+
+          <label class="field-label mt-12" for="prof-prev-exp">Previous Experience (one per line)</label>
+          <textarea id="prof-prev-exp" class="form-textarea" rows="4"></textarea>
+        </div>
+
+        <div class="card form-card">
+          <h3 class="form-card-title">Education, Certifications &amp; Prep Notes</h3>
+          <label class="field-label" for="prof-education">Education</label>
+          <textarea id="prof-education" class="form-textarea" rows="2"></textarea>
+
+          <label class="field-label mt-12" for="prof-certs">Certifications (one per line)</label>
+          <textarea id="prof-certs" class="form-textarea" rows="4"></textarea>
+
+          <label class="field-label mt-12" for="prof-english-goal">English Interview Goal</label>
+          <textarea id="prof-english-goal" class="form-textarea" rows="2"></textarea>
+
+          <label class="field-label mt-12" for="prof-custom-notes">Custom Interview Notes / Target JD Focus</label>
+          <textarea
+            id="prof-custom-notes"
+            class="form-textarea"
+            rows="4"
+            placeholder="Paste a target job description, company tech stack, or topics you want the AI interviewer to drill..."
+          ></textarea>
+        </div>
+
+        <div class="card form-card form-card-wide">
+          <h3 class="form-card-title">Key Enterprise Projects (4 Core Highlights)</h3>
+          <div id="prof-projects-editor" class="projects-editor-grid"></div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ==================== VIEW 4: SETTINGS & API CONFIG ==================== -->
+    <div id="view-settings" class="page-container hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings &amp; API Key Configuration</h1>
+          <p class="page-subtitle">
+            Connect your own Gemini or OpenAI-compatible key locally, route safely through Vercel Serverless Functions on public deploys, or practice offline with the built-in Mock Engine.
+          </p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <!-- API Configuration Card -->
+        <section class="card form-card">
+          <div class="section-header-inline">
+            <h3 class="form-card-title">Live LLM API &amp; Security Routing</h3>
+            <span id="settings-runtime-badge" class="badge badge-subtle">Checking...</span>
+          </div>
+
+          <div class="security-callout">
+            <strong>Security Architecture:</strong>
+            Never hardcode API keys into public Git repositories or client bundles. For public deployment (e.g., Vercel), set <code>INTERVIEWER_API_KEY</code> in Vercel Project Environment Variables and use <strong>Serverless Proxy (<code>/api/interview</code>)</strong>. Browser <code>localStorage</code> overrides are stored only on this device for local testing.
+          </div>
+
+          <label class="field-label mt-14" for="set-routing-mode">API Routing Mode</label>
+          <select id="set-routing-mode" class="form-select">
+            <option value="auto">Auto (Server Proxy on public deploy; Local Key on localhost)</option>
+            <option value="proxy">Serverless Endpoint (/api/interview — Best for Vercel)</option>
+            <option value="direct">Direct Client Call (Local Testing with Browser/Runtime Key)</option>
+            <option value="mock">Built-in Mock Engine Only (Offline / Zero Quota)</option>
+          </select>
+
+          <div class="two-col mt-12">
+            <div>
+              <label class="field-label" for="set-provider">LLM Provider</label>
+              <select id="set-provider" class="form-select">
+                <option value="auto">Auto-detect from Key (AIza / AQ. → Gemini, sk- → OpenAI)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="openai">OpenAI / OpenAI-Compatible API</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="set-model">Model Override (optional)</label>
+              <input
+                id="set-model"
+                class="form-input"
+                type="text"
+                placeholder="e.g. gemini-3.5-flash-lite or gpt-4o-mini"
+              />
+            </div>
+          </div>
+
+          <label class="field-label mt-12" for="set-api-key">
+            Local API Key Override (saved in browser <code>localStorage</code>)
+          </label>
+          <div class="input-action-row">
+            <input
+              id="set-api-key"
+              class="form-input mono-input"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste Gemini (AIza... / AQ....) or OpenAI (sk-...) key for local testing"
+            />
+            <button id="btn-toggle-key-vis" class="btn btn-secondary btn-sm" type="button">Show</button>
+            <button id="btn-clear-api-key" class="btn btn-ghost btn-sm" type="button">Clear</button>
+          </div>
+          <p id="runtime-key-status" class="helper-text"></p>
+
+          <label class="field-label mt-12" for="set-base-url">Custom OpenAI-Compatible Base URL (optional)</label>
+          <input
+            id="set-base-url"
+            class="form-input mono-input"
+            type="url"
+            placeholder="https://api.openai.com/v1 (or OpenRouter / Groq / DeepSeek endpoint)"
+          />
+
+          <div class="btn-row mt-16">
+            <button id="btn-save-settings" class="btn btn-primary" type="button">Save API Settings</button>
+            <button id="btn-test-connection" class="btn btn-secondary" type="button">Test Connection</button>
+          </div>
+          <div id="test-connection-result" class="diagnostic-box hidden"></div>
+        </section>
+
+        <!-- Preferences & Data Persistence Card -->
+        <section class="card form-card">
+          <h3 class="form-card-title">Practice Preferences &amp; Persistence</h3>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">Auto-save Explained Questions to Weak Topics</div>
+              <div class="toggle-desc">Automatically bookmarks any question where you trigger Tutor Mode ("Không biết / Giải thích").</div>
+            </div>
+            <input id="set-auto-save-weak" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row mt-12">
+            <div>
+              <div class="toggle-title">Auto-read New Questions in English (TTS)</div>
+              <div class="toggle-desc">Uses your browser's Web Speech API to speak each new English interview question aloud.</div>
+            </div>
+            <input id="set-auto-tts" type="checkbox" />
+          </label>
+
+          <div class="divider"></div>
+
+          <h4 class="sub-heading">Runtime Config Slot (Developer Reference)</h4>
+          <pre class="code-snippet"><code>const CONFIGURED_API_KEY =
+  process.env.NEXT_PUBLIC_INTERVIEWER_API_KEY ||
+  process.env.VITE_INTERVIEWER_API_KEY ||
+  "YOUR_API_KEY_HERE";</code></pre>
+          <p class="helper-text">
+            Configured in <code>js/config.js</code> with optional untracked <code>js/local-config.js</code> and server-side Vercel handler at <code>api/interview.js</code>.
+          </p>
+
+          <div class="divider"></div>
+
+          <h4 class="sub-heading">Local Data Backup &amp; Reset</h4>
+          <div class="btn-row mt-10">
+            <button id="btn-export-data" class="btn btn-secondary btn-sm" type="button">Export Progress (JSON)</button>
+            <button id="btn-clear-history" class="btn btn-ghost btn-sm" type="button">Clear History Only</button>
+            <button id="btn-factory-reset" class="btn btn-danger-ghost btn-sm" type="button">Reset All Local Data</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Optional untracked local runtime override (silently ignored if absent) -->
+  <script src="js/local-config.js" onerror="this.remove()"></script>
+  <!-- Core App Modules (ordered cleanly so app works on localhost, Vercel, AND file://) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/questionBank.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/speech.js"></script>
+  <script defer src="js/mockEngine.js"></script>
+  <script defer src="js/aiClient.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "sysnet-ai-interviewer-nvthanh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SysNet AI Interviewer — Nguyễn Viết Thành | Bilingual System & Network Engineer Interview Coach",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "serve": "npx serve ."
+  }
+}

@@ -1,0 +1,16 @@
+# Environment variables & local secrets
+.env
+.env.local
+.env.*.local
+js/local-config.js
+
+# Dependencies & build artifacts (if Node/Vercel CLI used)
+node_modules/
+.vercel/
+dist/
+.next/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
